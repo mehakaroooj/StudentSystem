@@ -2,18 +2,24 @@ const express = require('express');
 const fs = require('fs');
 const path = require('path');
 const app = express();
-const DATA_FILE = './database.json';
+
+// Use an absolute path for the database to keep it safe in the cloud
+const DATA_FILE = path.join(__dirname, 'database.json');
 
 // --- MIDDLEWARE ---
-app.use(express.static('public'));
+app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
 // --- DATABASE UTILITIES ---
 const getStudentsFromDB = () => {
     if (!fs.existsSync(DATA_FILE)) return [];
-    const data = fs.readFileSync(DATA_FILE);
-    return JSON.parse(data);
+    try {
+        const data = fs.readFileSync(DATA_FILE);
+        return JSON.parse(data);
+    } catch (err) {
+        return [];
+    }
 };
 
 const saveToDB = (students) => {
@@ -22,7 +28,10 @@ const saveToDB = (students) => {
 
 // --- PAGE ROUTES (Navigation) ---
 
-// 1. Home Page (handled by express.static)
+// 1. Home Page Fix: Explicitly send index.html when someone visits "/"
+app.get('/', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
 
 // 2. Route to show the "Add Student" page
 app.get('/add-page', (req, res) => {
@@ -34,7 +43,7 @@ app.get('/search-page', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'search.html'));
 });
 
-// 4. Route to show the "Database View" page (REPLACED WITH NEW THEME)
+// 4. Route to show the "Database View" page
 app.get('/view-students', (req, res) => {
     const students = getStudentsFromDB();
     let rows = students.map(s => `
@@ -157,5 +166,5 @@ app.get('/search', (req, res) => {
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
-    console.log(`🚀 SYSTEM READY: http://localhost:${PORT}`);
+    console.log(`🚀 SYSTEM READY: Port ${PORT}`);
 });

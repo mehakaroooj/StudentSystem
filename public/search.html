@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Records - Registration Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --bg-light: #f2ede4; --bg-tan: #e0d5c5; --accent-tan: #c7b299; 
+            --slate-blue: #5b707a; --text-dark: #1e293b; --white: #ffffff;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-light); margin: 0; color: var(--text-dark); }
+        
+        nav { background: var(--slate-blue); padding: 18px 8%; display: flex; justify-content: space-between; align-items: center; }
+        .nav-brand { display: flex; align-items: center; gap: 10px; }
+        .nav-brand svg { display: block; fill: var(--bg-light); }
+        .nav-brand span { color: var(--bg-light); font-weight: 700; font-size: 1.2rem; }
+        nav div a { color: var(--bg-tan); text-decoration: none; margin-left: 25px; font-size: 0.9rem; font-weight: 600; }
+
+        .container { max-width: 600px; margin: 80px auto; background: var(--white); padding: 40px; border-radius: 20px; border: 1px solid var(--bg-tan); text-align: center; }
+        h2 { font-weight: 800; margin-bottom: 15px; }
+        input { width: 100%; padding: 12px; margin: 20px 0; border: 1px solid var(--bg-tan); border-radius: 8px; font-family: 'Inter'; box-sizing: border-box; }
+        button { width: 100%; padding: 15px; background: var(--slate-blue); color: var(--white); border: none; border-radius: 8px; font-weight: 700; cursor: pointer; }
+
+        footer { background: var(--slate-blue); color: var(--bg-tan); padding: 60px 8% 40px; margin-top: 150px; }
+        .footer-container { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 40px; }
+        .footer-branding h2 { color: var(--white); margin: 0 0 10px 0; font-size: 1.5rem; }
+        .footer-links-group a { color: var(--bg-tan); text-decoration: none; font-weight: 500; }
+        .footer-bottom { margin-top: 50px; padding-top: 25px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; font-size: 0.85rem; opacity: 0.7; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-brand">
+            <svg width="30" height="30" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>
+            <span>Registration Portal</span>
+        </div>
+        <div>
+            <a href="/">Home</a>
+            <a href="/add-page">Add Student</a>
+            <a href="/view-students">Database</a>
+            <a href="/search-page">Search</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2>Find Student</h2>
+        <p style="color: var(--slate-blue);">Search the central database by Roll Number.</p>
+        <form action="/search" method="GET">
+            <input type="text" name="roll" placeholder="Enter Roll Number" required>
+            <button type="submit">Search Records</button>
+        </form>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-branding"><h2>Registration Portal</h2><p style="max-width: 300px; opacity: 0.8;">Simplifying academic management with secure and efficient data solutions.</p></div>
+            <div class="footer-links-group"><h4>Quick Navigation</h4><a href="/">Dashboard</a><a href="/add-page">Add Student</a><a href="/view-students">Student Records</a></div>
+            <div class="footer-links-group"><h4>Privacy & Support</h4><a href="/security-policy">Security Policy</a><a href="mailto:support@system.edu">Contact Support</a><a href="#">Help Center</a></div>
+        </div>
+        <div class="footer-bottom"><div>&copy; 2026 Student Management System</div><div>Designed for Excellence in Education</div></div>
+    </footer>
+</body>
+</html>

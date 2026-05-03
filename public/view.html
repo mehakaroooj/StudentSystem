@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Records - Database</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg-light: #f2ede4; --bg-tan: #e0d5c5; --slate-blue: #5b707a; --text-dark: #1e293b; --white: #ffffff; --danger: #e11d48; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-light); margin: 0; }
+        nav { background: var(--slate-blue); padding: 18px 8%; display: flex; justify-content: space-between; }
+        .nav-brand { color: var(--bg-light); font-weight: 700; }
+        nav div a { color: var(--bg-tan); text-decoration: none; margin-left: 25px; font-weight: 600; }
+        .container { max-width: 900px; margin: 60px auto; background: var(--white); padding: 40px; border-radius: 20px; border: 1px solid var(--bg-tan); }
+        table { width: 100%; border-collapse: collapse; }
+        th { background: var(--bg-tan); color: var(--slate-blue); padding: 15px; text-align: left; }
+        td { padding: 15px; border-bottom: 1px solid var(--bg-light); }
+        .btn-delete { color: var(--danger); text-decoration: none; font-weight: 700; }
+        footer { background: var(--slate-blue); color: var(--bg-tan); padding: 60px 8% 40px; margin-top: 80px; }
+        .footer-bottom { margin-top: 50px; padding-top: 25px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-brand"><span>Registration Portal</span></div>
+        <div><a href="/">Home</a><a href="/add-page">Add Student</a><a href="/view-students">Database</a><a href="/search-page">Search</a></div>
+    </nav>
+    <div class="container">
+        <h2 style="text-align:center; font-weight:800;">Student Records Database</h2>
+        <table>
+            <thead><tr><th>Name</th><th>Roll Number</th><th>GPA</th><th>Action</th></tr></thead>
+            <tbody>
+                <!-- Rows injected by server -->
+                <tr><td>Example Name</td><td>24-arid-0000</td><td>4.0</td><td><a href="#" class="btn-delete">Delete</a></td></tr>
+            </tbody>
+        </table>
+    </div>
+    <footer>
+        <div class="footer-container"><div><h2>Registration Portal</h2></div></div>
+        <div class="footer-bottom"><div>&copy; 2026 Student System</div></div>
+    </footer>
+</body>
+</html>
