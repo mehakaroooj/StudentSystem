@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Student - Registration Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg-light: #f2ede4; --bg-tan: #e0d5c5; --slate-blue: #5b707a; --text-dark: #1e293b; --white: #ffffff; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-light); margin: 0; color: var(--text-dark); }
+        nav { background: var(--slate-blue); padding: 18px 8%; display: flex; justify-content: space-between; align-items: center; }
+        .nav-brand { display: flex; align-items: center; gap: 10px; color: var(--bg-light); font-weight: 700; }
+        nav div a { color: var(--bg-tan); text-decoration: none; margin-left: 25px; font-size: 0.9rem; font-weight: 600; }
+        .container { max-width: 600px; margin: 60px auto; background: var(--white); padding: 40px; border-radius: 20px; border: 1px solid var(--bg-tan); }
+        h2 { text-align: center; font-weight: 800; margin-bottom: 30px; }
+        form { display: flex; flex-direction: column; gap: 15px; }
+        input { padding: 12px; border: 1px solid var(--bg-tan); border-radius: 8px; font-family: 'Inter'; }
+        button { padding: 15px; background: var(--slate-blue); color: var(--white); border: none; border-radius: 8px; font-weight: 700; cursor: pointer; }
+        footer { background: var(--slate-blue); color: var(--bg-tan); padding: 60px 8% 40px; margin-top: 80px; }
+        .footer-container { display: flex; justify-content: space-between; }
+        .footer-bottom { margin-top: 50px; padding-top: 25px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-brand"><span>Registration Portal</span></div>
+        <div><a href="/">Home</a><a href="/add-page">Add Student</a><a href="/view-students">Database</a><a href="/search-page">Search</a></div>
+    </nav>
+    <div class="container">
+        <h2>Register New Student</h2>
+        <form action="/add-student" method="POST">
+            <input type="text" name="name" placeholder="Student Name" required>
+            <input type="text" name="roll" placeholder="Roll Number" required>
+            <input type="text" name="gpa" placeholder="GPA" required>
+            <button type="submit">Add Student</button>
+        </form>
+    </div>
+    <footer>
+        <div class="footer-container">
+            <div><h2>Registration Portal</h2><p>Secure student data management.</p></div>
+            <div><h4>Navigation</h4><a href="/" style="color:var(--bg-tan); text-decoration:none;">Home</a></div>
+        </div>
+        <div class="footer-bottom"><div>&copy; 2026 Student System</div></div>
+    </footer>
+</body>
+</html>
